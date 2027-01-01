@@ -1,52 +1,27 @@
 # Statistical vs. Machine Learning Methods for Financial Forecasting
 
-This project investigates whether machine learning methods improve out-of-sample predictions of daily SPY ETF returns relative to classical statistical models.
+Predicting next-day SPY ETF log returns using historical price and volume data (2010–2026).
 
-The analysis focuses on predictive performance, temporal validation, and the tradeoff between model complexity and generalization.
+**[Full analysis (PDF)](SPY_forecasting_report.pdf)**
 
-**Read the Full Analysis:** [Report](https://nbviewer.org/github/minjee-kim/financial-forecasting/blob/main/analysis.ipynb)
+## Models
 
+- **Statistical benchmarks:** Simple Average, Student's $t$, Cauchy; fixed and 252-day rolling estimates
+- **Linear:** OLS, Ridge, LASSO
+- **Machine learning:** Random forest, gradient boosting
 
-### 1. Research Question
-Do flexible machine learning models improve out-of-sample forecasts relative to linear models and a historical-mean benchmark? 
+The models use 14 candidate price- and volume-based features, a chronological 60/20/20 split, and five-fold time-series cross-validation for hyperparameter tuning.
 
-### 2. Data and Experimental Design
-The study uses historical daily SPY ETF price and volume data.
+![SPY 5-day and 20-day rolling momentum](figures/rolling_momentum.svg)
 
-The prediction target is the next-day log return:
+## Results
 
-$$
-r_{t+1}=\log(P_{t+1}/P_t).
-$$
+![Validation out-of-sample R-squared by model](figures/validation_oos_r2.svg)
 
-Predictors include lagged returns, rolling volatility, momentum, volume changes, and moving-average deviations.
+On the **2020–2023 validation period** (838 observations), Ridge had the lowest RMSE (**0.015338**) versus **0.015346** for the simple average. Its out-of-sample $R^2$ was just **0.0010**. Rolling Student's $t$ had the lowest MAE (**0.010244**), and random forest had the highest directional accuracy (**54.65%**).
 
-### 3. Models 
-Six forecasting methods are compared:
-* Historical mean (benchmark)
-* Ordinary least squares (OLS)
-* Ridge regression
-* Lasso regression
-* Random forest regression
-* Gradient boosting regression
+**None of the more complex methods meaningfully improved next-day return forecasts over the simple average.**
 
-Models are evaluated using chronological data splits and time-series cross-validation. 
-Preprocessing and hyperparameter tuning are restricted to the appropriate training periods to prevent bias. 
+## Code
 
-Out-of-sample forecasts are compared using:
-* Root mean squared error (RMSE)
-* Mean absolute error (MAE)
-* Out-of-sample (R^2) relative to the historical-mean benchmark
-* Directional accuracy
-
-### 4. Results 
-To be completed after model estimation.
-
-### 5. Discussion and Limitations
-To be completed after evaluating the out-of-sample results.
-
-### 6. Reproducibility
-Installation instructions and experiment execution commands will be added as the implementation is completed.
-
-### 7. Tools
-Python, pandas, NumPy, scikit-learn, matplotlib, and yfinance.
+[Research notebook](analysis.ipynb) · [Model implementations](src/models/) · Python, pandas, SciPy, scikit-learn, matplotlib, yfinance.
