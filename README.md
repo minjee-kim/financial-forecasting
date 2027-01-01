@@ -2,7 +2,7 @@
 
 Predicting next-day SPY ETF log returns using historical price and volume data (2010–2026).
 
-**[Full analysis (PDF)](SPY_forecasting_report.pdf)**
+**[Download the full analysis (HTML)](https://github.com/minjee-kim/financial-forecasting/raw/refs/heads/main/analysis.html)** and open it in your browser.
 
 ## Models
 
