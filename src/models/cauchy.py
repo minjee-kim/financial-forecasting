@@ -18,3 +18,24 @@ def fit_predict(X_train, y_train, X_test):
     predictions = np.full(len(X_test), loc / 100)
 
     return predictions
+
+
+
+def rolling_predict(returns, forecast_dates, window=252):
+    """Rolling Cauchy location forecasts."""
+
+    predictions = []
+
+    for date in forecast_dates:
+        history = returns.loc[:date].dropna().tail(window)
+
+        if len(history) < window:
+            raise ValueError(f"Insufficient history for {date}")
+
+        loc, scale = stats.cauchy.fit(
+            history.to_numpy() * 100
+        )
+
+        predictions.append(loc / 100)
+
+    return np.asarray(predictions)
